@@ -1,4 +1,4 @@
-package com.example.todolistproject.ui.theme
+package com.example.todolistproject.presentation.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
