@@ -34,13 +34,14 @@ class TodoJsonDataSource (private val context: Context) {
 
         if(json.isBlank()) return@withContext emptyList()
 
-        return@withContext try {
+        return@withContext gson.fromJson(json, type)
+        /*return@withContext try {
             gson.fromJson(json, type)
         } catch (e: JsonSyntaxException){
             Log.e("Todos json corrupted", null, e)
             Toast.makeText(context, R.string.todos_json_corrupted_error_display_text, Toast.LENGTH_SHORT).show()
             emptyList()
-        }
+        }*/
     }
     suspend fun saveTodos(items: List<TodoItemDto>) = withContext(Dispatchers.IO) {
         checkJsonDataExists()
