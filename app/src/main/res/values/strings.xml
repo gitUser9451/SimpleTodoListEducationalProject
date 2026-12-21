@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">TodoListProject</string>
+    <string name="todos_json_corrupted_error_display_text">Failed loading todos list</string>
+</resources>
