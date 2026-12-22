@@ -1,4 +1,17 @@
 <resources>
     <string name="app_name">TodoListProject</string>
     <string name="todos_json_corrupted_error_display_text">Failed loading todos list</string>
+    <string name="settings_main_bottom_bar_button_icon_description">settingsMainBottomBarButton</string>
+    <string name="general_error_title_text">Error occurred:</string>
+    <string name="after_error_try_again_button_text">Try again</string>
+    <string name="load_todo_list_error_text">Failed load todo list</string>
+    <string name="todo_list_screen_header_text">Current todos</string>
+    <string name="settings_screen_header_text">Settings</string>
+    <string name="todo_list_main_bottom_bar_button_description">todoListMainBottomBarButton</string>
+    <string name="exit_top_bar_button_icon_description">exitCurrentScreen</string>
+    <string name="todo_not_completed_todo_details_info_text">Not completed yet</string>
+    <string name="load_todo_details_error_text">Failed load todo</string>
+    <string name="remove_todo_card_button_icon_description">removeTodo</string>
+    <string name="exit_create_todo_dialog_button_icon_description">exitCreateTodoDialog</string>
+    <string name="create_todo_dialog_header_text">Create task</string>
 </resources>

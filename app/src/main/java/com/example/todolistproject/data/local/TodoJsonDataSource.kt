@@ -8,14 +8,16 @@ import com.example.todolistproject.data.model.TodoItemDto
 import com.google.gson.Gson
 import com.google.gson.JsonSyntaxException
 import com.google.gson.reflect.TypeToken
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
+import javax.inject.Inject
 
-class TodoJsonDataSource (private val context: Context) {
+class TodoJsonDataSource @Inject constructor(@ApplicationContext private val context: Context) {
     private val gson = Gson()
     private val mainTodosDataFileName = "todos.json"
-    private val initialTodosDataFileName = "initial_todos.json"
+    private val initialTodosDataFileName = "json/initial_todos.json"
     private val jsonData = File(context.filesDir, mainTodosDataFileName)
 
     private fun checkJsonDataExists(){
@@ -50,10 +52,23 @@ class TodoJsonDataSource (private val context: Context) {
 
     suspend fun toggleTodo(id:Int) {
         checkJsonDataExists()
-        val todos = getTodos().toMutableList()
-        todos.filter { it.id==id }.forEach { i -> with(i){
-            todos[id] = TodoItemDto(id, title, description, !isCompleted)
-        }}
-        saveTodos(todos)
+        val todos = getTodos().associateBy { it.id }.toMutableMap()
+        //if(!todos.containsKey(id)) throw IllegalArgumentException()
+        todos[id] = with(todos.getValue(id)){
+            TodoItemDto(id, title , description, !isCompleted)
+        }
+        saveTodos(todos.values.toList())
+    }
+
+    suspend fun addTodo(todoItemDto: TodoItemDto) {
+        checkJsonDataExists()
+        saveTodos(getTodos().toMutableList().also { it.add(todoItemDto) })
+    }
+
+    suspend fun removeTodo(id:Int) {
+        checkJsonDataExists()
+        val todos = getTodos().associateBy { it.id }.toMutableMap()
+        todos.remove(id)
+        saveTodos(todos.values.toList())
     }
 }
